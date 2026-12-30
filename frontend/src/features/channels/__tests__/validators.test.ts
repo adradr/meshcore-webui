@@ -17,9 +17,12 @@ describe("PSK_HEX_RE", () => {
 })
 
 describe("HASHTAG_RE", () => {
-  it("requires a leading # plus at least one ascii word char", () => {
+  it("requires a leading # plus at least one ascii word char or hyphen", () => {
     expect(HASHTAG_RE.test("#weather")).toBe(true)
     expect(HASHTAG_RE.test("#a_b_2")).toBe(true)
+    expect(HASHTAG_RE.test("#my-town")).toBe(true)
+    // hyphens may stand anywhere, also first, last or doubled
+    expect(HASHTAG_RE.test("#-my--town-")).toBe(true)
     expect(HASHTAG_RE.test("#")).toBe(false)
     expect(HASHTAG_RE.test("weather")).toBe(false)
     expect(HASHTAG_RE.test("#has space")).toBe(false)

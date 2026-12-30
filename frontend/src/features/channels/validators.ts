@@ -6,11 +6,11 @@
 export const PSK_HEX_RE = /^[0-9a-fA-F]{32}$/
 
 /**
- * Hashtag channel name: leading `#` followed by ≥1 ASCII letter/digit/underscore.
+ * Hashtag channel name: leading `#` followed by ≥1 ASCII letter/digit/underscore/hyphen.
  * The MeshCore lib derives the PSK from sha256(name)[:16] when no PSK is
  * supplied, so the literal `#` is part of what gets hashed and must be present.
  */
-export const HASHTAG_RE = /^#[A-Za-z0-9_]+$/
+export const HASHTAG_RE = /^#[A-Za-z0-9_-]+$/
 
 export interface QrChannelPayload {
   name: string

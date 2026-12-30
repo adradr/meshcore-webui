@@ -36,6 +36,21 @@ describe("JoinHashtagForm", () => {
     })
   })
 
+  it("joins a hashtag with a hyphen", async () => {
+    const user = userEvent.setup()
+    render(wrap(<JoinHashtagForm onSuccess={vi.fn()} />))
+
+    await user.type(screen.getByLabelText(/hashtag/i), "my-town")
+    await user.click(screen.getByRole("button", { name: /join hashtag/i }))
+
+    await waitFor(() => expect(addMutate).toHaveBeenCalled())
+    expect(addMutate.mock.calls[0][0]).toEqual({
+      idx: 4,
+      name: "#my-town",
+      psk: null,
+    })
+  })
+
   it("rejects invalid characters", async () => {
     const user = userEvent.setup()
     render(wrap(<JoinHashtagForm onSuccess={vi.fn()} />))
@@ -45,7 +60,7 @@ describe("JoinHashtagForm", () => {
     await user.clear(input)
     await user.type(input, "#has space")
     expect(
-      screen.getByText(/letters, digits or underscores/i),
+      screen.getByText(/letters, digits, underscores or hyphens/i),
     ).toBeInTheDocument()
     const btn = screen.getByRole("button", {
       name: /join hashtag/i,
