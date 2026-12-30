@@ -29,7 +29,7 @@ export function JoinHashtagForm({ onSuccess }: { onSuccess: () => void }) {
     e.preventDefault()
     if (slotFull) return
     if (!valid) {
-      toast.error("Hashtag must start with # followed by letters, digits or _")
+      toast.error("Hashtag must start with # followed by letters, digits, _ or -")
       return
     }
     add.mutate(
@@ -65,7 +65,7 @@ export function JoinHashtagForm({ onSuccess }: { onSuccess: () => void }) {
         />
         {!valid && raw !== "#" && (
           <p className="text-xs text-destructive">
-            Use #letters, digits or underscores only.
+            Use #letters, digits, underscores or hyphens only.
           </p>
         )}
       </div>
